@@ -87,6 +87,32 @@ export async function retrieveUserById(
 	}
 }
 
+export async function isEmailInUse(variables: {
+	auth: Auth
+	email: string
+}): Promise<boolean | ErrorCode[]> {
+	try {
+		const response = await request<{ isEmailInUse: boolean }>(
+			Dav.apiBaseUrl,
+			gql`
+				query IsEmailInUse($email: String!) {
+					isEmailInUse(email: $email)
+				}
+			`,
+			{
+				email: variables.email
+			},
+			{
+				Authorization: variables.auth.token
+			}
+		)
+
+		return response.isEmailInUse
+	} catch (error) {
+		return getErrorCodesOfGraphQLError(error as ClientError)
+	}
+}
+
 export async function createUser(
 	queryData: string,
 	variables: {
