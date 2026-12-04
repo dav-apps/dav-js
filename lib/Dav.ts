@@ -236,14 +236,6 @@ export class Dav {
 		}&redirectUrl=${encodeURIComponent(callbackUrl)}`
 	}
 
-	static ShowSignupPage(apiKey: string, callbackUrl: string) {
-		window.location.href = `${
-			Dav.websiteUrl
-		}/signup?type=session&apiKey=${apiKey}&appId=${
-			Dav.appId
-		}&redirectUrl=${encodeURIComponent(callbackUrl)}`
-	}
-
 	static ShowUserPage(anker: string = "", newTab: boolean = false) {
 		let url = Dav.GetUserPageLink(anker)
 
