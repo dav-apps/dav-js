@@ -229,11 +229,9 @@ export class Dav {
 	}
 
 	static ShowLoginPage(apiKey: string, callbackUrl: string) {
-		window.location.href = `${
-			Dav.websiteUrl
-		}/login?type=session&apiKey=${apiKey}&appId=${
-			Dav.appId
-		}&redirectUrl=${encodeURIComponent(callbackUrl)}`
+		window.location.href = `${Dav.websiteUrl}/login?apiKey=${encodeURIComponent(
+			apiKey
+		)}&appId=${Dav.appId}&redirectUrl=${encodeURIComponent(callbackUrl)}`
 	}
 
 	static ShowUserPage(anker: string = "", newTab: boolean = false) {
