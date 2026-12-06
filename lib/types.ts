@@ -73,6 +73,10 @@ export type ErrorCode =
 	| "MICROSOFT_STORE_LINK_INVALID"
 	| "EMAIL_ALREADY_IN_USE"
 	| "UUID_ALREADY_IN_USE"
+	| "IDENTITY_PROVIDER_NOT_AVAILABLE"
+	| "ID_TOKEN_INVALID"
+	| "IDENTITY_EMAIL_NOT_VERIFIED"
+	| "USER_IDENTITY_ALREADY_LINKED"
 
 export interface List<T> {
 	total: number
@@ -99,6 +103,7 @@ export enum TableObjectPriceType {
 
 export type Currency = "EUR" | "USD"
 export type OrderStatus = "CREATED" | "PREPARATION" | "SHIPPED"
+export type IdentityProvider = "GOOGLE" | "APPLE"
 
 export interface DatabaseUser {
 	Id: number

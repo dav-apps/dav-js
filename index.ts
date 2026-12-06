@@ -12,6 +12,7 @@ export {
 	Property,
 	Currency,
 	OrderStatus,
+	IdentityProvider,
 	Plan,
 	UserResource,
 	DevResource,

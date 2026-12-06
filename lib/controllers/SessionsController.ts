@@ -1,7 +1,7 @@
 import { request, gql, ClientError } from "graphql-request"
 import { Dav } from "../Dav.js"
 import { Auth } from "../models/Auth.js"
-import { ErrorCode } from "../types.js"
+import { ErrorCode, IdentityProvider } from "../types.js"
 import { getErrorCodesOfGraphQLError } from "../utils.js"
 
 export interface SessionResponseData {
@@ -59,6 +59,71 @@ export async function createSession(
 		)
 
 		return response.createSession
+	} catch (error) {
+		return getErrorCodesOfGraphQLError(error as ClientError)
+	}
+}
+
+export async function createSessionWithIdentityProvider(
+	queryData: string,
+	variables: {
+		auth: Auth
+		provider: IdentityProvider
+		idToken: string
+		nonce?: string
+		firstName?: string
+		appId: number
+		apiKey: string
+		deviceName?: string
+		deviceOs?: string
+	}
+): Promise<SessionResponseData | ErrorCode[]> {
+	try {
+		let response = await request<{
+			createSessionWithIdentityProvider: SessionResponseData
+		}>(
+			Dav.apiBaseUrl,
+			gql`
+				mutation CreateSessionWithIdentityProvider(
+					$provider: IdentityProvider!
+					$idToken: String!
+					$nonce: String
+					$firstName: String
+					$appId: Int!
+					$apiKey: String!
+					$deviceName: String
+					$deviceOs: String
+				) {
+					createSessionWithIdentityProvider(
+						provider: $provider
+						idToken: $idToken
+						nonce: $nonce
+						firstName: $firstName
+						appId: $appId
+						apiKey: $apiKey
+						deviceName: $deviceName
+						deviceOs: $deviceOs
+					) {
+						${queryData}
+					}
+				}
+			`,
+			{
+				provider: variables.provider,
+				idToken: variables.idToken,
+				nonce: variables.nonce,
+				firstName: variables.firstName,
+				appId: variables.appId,
+				apiKey: variables.apiKey,
+				deviceName: variables.deviceName,
+				deviceOs: variables.deviceOs
+			},
+			{
+				Authorization: variables.auth.token
+			}
+		)
+
+		return response.createSessionWithIdentityProvider
 	} catch (error) {
 		return getErrorCodesOfGraphQLError(error as ClientError)
 	}
