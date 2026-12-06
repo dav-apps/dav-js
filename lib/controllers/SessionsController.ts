@@ -64,6 +64,63 @@ export async function createSession(
 	}
 }
 
+export async function createSessionWithLoginCode(
+	queryData: string,
+	variables: {
+		auth: Auth
+		email: string
+		code: string
+		appId: number
+		apiKey: string
+		deviceName?: string
+		deviceOs?: string
+	}
+): Promise<SessionResponseData | ErrorCode[]> {
+	try {
+		let response = await request<{
+			createSessionWithLoginCode: SessionResponseData
+		}>(
+			Dav.apiBaseUrl,
+			gql`
+				mutation CreateSessionWithLoginCode(
+					$email: String!
+					$code: String!
+					$appId: Int!
+					$apiKey: String!
+					$deviceName: String
+					$deviceOs: String
+				) {
+					createSessionWithLoginCode(
+						email: $email
+						code: $code
+						appId: $appId
+						apiKey: $apiKey
+						deviceName: $deviceName
+						deviceOs: $deviceOs
+					) {
+						${queryData}
+					}
+				}
+			`,
+			{
+				email: variables.email,
+				code: variables.code,
+				appId: variables.appId,
+				apiKey: variables.apiKey,
+				deviceName: variables.deviceName,
+				deviceOs: variables.deviceOs
+			},
+			{
+				Authorization: variables.auth.token
+			}
+		)
+
+		return response.createSessionWithLoginCode
+	} catch (error) {
+		return getErrorCodesOfGraphQLError(error as ClientError)
+	}
+}
+
 export async function createSessionWithIdentityProvider(
 	queryData: string,
 	variables: {

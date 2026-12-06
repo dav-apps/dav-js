@@ -77,6 +77,10 @@ export type ErrorCode =
 	| "ID_TOKEN_INVALID"
 	| "IDENTITY_EMAIL_NOT_VERIFIED"
 	| "USER_IDENTITY_ALREADY_LINKED"
+	| "USER_HAS_PASSWORD"
+	| "LOGIN_CODE_RECENTLY_SENT"
+	| "LOGIN_CODE_INCORRECT"
+	| "LOGIN_CODE_EXPIRED"
 
 export interface List<T> {
 	total: number

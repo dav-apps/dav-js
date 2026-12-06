@@ -336,6 +336,39 @@ export async function sendPasswordResetEmailForUser(
 	}
 }
 
+export async function sendLoginCodeEmailForUser(
+	queryData: string,
+	variables: {
+		auth: Auth
+		email: string
+	}
+): Promise<UserResource | ErrorCode[]> {
+	try {
+		let response = await request<{
+			sendLoginCodeEmailForUser: UserResource
+		}>(
+			Dav.apiBaseUrl,
+			gql`
+				mutation SendLoginCodeEmailForUser($email: String!) {
+					sendLoginCodeEmailForUser(email: $email) {
+						${queryData}
+					}
+				}
+			`,
+			{
+				email: variables.email
+			},
+			{
+				Authorization: variables.auth.token
+			}
+		)
+
+		return response.sendLoginCodeEmailForUser
+	} catch (error) {
+		return getErrorCodesOfGraphQLError(error as ClientError)
+	}
+}
+
 export async function confirmUser(
 	queryData: string,
 	variables: {
