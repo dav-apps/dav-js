@@ -157,6 +157,9 @@ export interface UserSnapshotResource {
 	proPlan: number
 	emailConfirmed: number
 	emailUnconfirmed: number
+	emailLogin: number
+	googleLogin: number
+	appleLogin: number
 }
 
 export interface AppUserSnapshotResource {
@@ -170,6 +173,9 @@ export interface AppUserSnapshotResource {
 	proPlan: number
 	emailConfirmed: number
 	emailUnconfirmed: number
+	emailLogin: number
+	googleLogin: number
+	appleLogin: number
 }
 
 export interface DevResource {
