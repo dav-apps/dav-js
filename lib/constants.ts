@@ -1,7 +1,6 @@
 export const apiBaseUrlDevelopment = "http://localhost:4000"
-export const apiBaseUrlStaging =
-	"https://dav-api-staging-kb5tf.ondigitalocean.app"
-export const apiBaseUrlProduction = "https://dav-api-ax6gp.ondigitalocean.app"
+export const apiBaseUrlStaging = "https://api.staging.dav-apps.tech"
+export const apiBaseUrlProduction = "https://api.dav-apps.tech"
 export const websiteUrlDevelopment = "http://localhost:3000"
 export const websiteUrlStaging = "https://staging.dav-apps.tech"
 export const websiteUrlProduction = "https://dav-apps.tech"
